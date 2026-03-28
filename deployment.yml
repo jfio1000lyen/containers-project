@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: myapp
+  name: myapp-daemonset
   labels:
     app: myapp
 spec:
@@ -17,10 +17,10 @@ spec:
   template:
     metadata:
       labels:
-        app: myapp
+        app: myapp-container
     spec:
       containers:
-      - image: us.icr.io/<your SN labs namespace>/myapp:v1
+      - image: us.icr.io/sn-labs-jeannel93jnm/myapp:v1
         imagePullPolicy: Always
         name: myapp
         ports:
@@ -31,3 +31,7 @@ spec:
             cpu: 50m
           requests:
             cpu: 20m
+      tolerations:
+      - key: node-role.kubernetes.io/master
+        effect: NoSchedule
+
